@@ -33,7 +33,7 @@ $('#adminUnlockButton').addEventListener('click',openAdminLogin);
 $('#adminLoginForm').addEventListener('submit',e=>{
   e.preventDefault();
   const email=$('#adminEmail').value.trim().toLowerCase();
-  const password=$('#adminPassword').value;
+  const password=$('#adminPassword').value.trim();
   if(email!==ADMIN_EMAIL||password!==ADMIN_PASSWORD){toast('Incorrect administrator email or password.');return}
   adminAuthenticated=true;
   $('#adminLocked').hidden=true;
