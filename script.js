@@ -24,8 +24,8 @@ function closeModal(id){$(id).classList.remove('open');$(id).setAttribute('aria-
 function openAuth(mode){authMode=mode;$('#authTitle').textContent=mode==='signup'?'Create your account':'Welcome back';$('#authIntro').textContent=mode==='signup'?'Join the community and take part in polls.':'Log in to continue to Votely.';$('#authSubmit').textContent=mode==='signup'?'Create account':'Log in';$('#nameField').style.display=mode==='signup'?'flex':'none';$('#accountName').required=mode==='signup';$('#authSwitch').innerHTML=mode==='signup'?'Already registered? <button type="button" id="switchAuth">Log in</button>':'New to Votely? <button type="button" id="switchAuth">Create account</button>';$('#switchAuth').addEventListener('click',()=>openAuth(mode==='signup'?'login':'signup'));openModal('#authModal')}
 
 // Demonstration-only administrator gate. Never use client-side credentials for a public production site.
-const ADMIN_EMAIL='ebubechukwudavid964@gmail.com';
-const ADMIN_PASSWORD='@2008David8002!';
+const ADMIN_EMAIL="ebubechukwudavid964@gmail.com";
+const ADMIN_PASSWORD="@2008David8002!";
 let adminAuthenticated=false;
 function openAdminLogin(){openModal('#adminLoginModal')}
 $('#adminLoginButton').addEventListener('click',openAdminLogin);
