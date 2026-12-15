@@ -25,7 +25,7 @@ function openAuth(mode){authMode=mode;$('#authTitle').textContent=mode==='signup
 
 // Demonstration-only administrator gate. Never use client-side credentials for a public production site.
 const ADMIN_EMAIL="ebubechukwudavid964@gmail.com";
-const ADMIN_PASSWORD="@2008David8002!";
+const ADMIN_PASSWORD="@2008David8002";
 let adminAuthenticated=false;
 function openAdminLogin(){openModal('#adminLoginModal')}
 $('#adminLoginButton').addEventListener('click',openAdminLogin);
@@ -33,7 +33,7 @@ $('#adminUnlockButton').addEventListener('click',openAdminLogin);
 $('#adminLoginForm').addEventListener('submit',e=>{
   e.preventDefault();
   const email=$('#adminEmail').value.trim().toLowerCase();
-  const password=$('#adminPassword').value.trim();
+  const password=$('#adminPassword').value;
   if(email!==ADMIN_EMAIL||password!==ADMIN_PASSWORD){toast('Incorrect administrator email or password.');return}
   adminAuthenticated=true;
   $('#adminLocked').hidden=true;
